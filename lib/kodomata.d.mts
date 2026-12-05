@@ -14,3 +14,7 @@ export const TRUNKS: [number, number, number][]
 export const MONOLITH: [number, number]
 export const TALLY: [number, number]
 export const RESERVED: { name: string; x0: number; z0: number; x1: number; z1: number }[]
+export const HUB: [number, number]
+export const HUB_FACING: number
+export function hubToWorld(lx: number, lz: number): [number, number]
+export const HUB_POSTS: [number, number, number][]

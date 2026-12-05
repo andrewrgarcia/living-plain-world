@@ -3,7 +3,7 @@
 Working title: **the living plain**. A world written in Moxi that a scheduled
 job edits once a day. Nobody hand-edits the world; people edit these rules.
 
-Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kodomata world 2026-11-22). Every rule here is open to change by Andrew.
+Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kodomata world 2026-11-22, human space hardware there 2026-12-05). Every rule here is open to change by Andrew.
 
 ## The world
 
@@ -160,15 +160,22 @@ Draft, 2026-11-22. The Architect's defaults; open to change by Andrew.
   repeated forms (blended unions, cut caves, parametric repetition: what
   Moxi does well), never low-poly. The palette is the world's own: rust,
   deep purple, magenta, mauve, snow, indigo, khaki; the forest is bone and
-  magenta. No cabins, no fences, no Nordic or modern human building. What
-  stands there is the Kodomata's: mounds and dens dug into the dunes, nerve
-  bridges, standing stones, beacons, shelters under the roots.
+  magenta. No cabins, no fences, nothing from Earth's towns (no Nordic,
+  rustic or modern city building). What stands there is the Kodomata's:
+  mounds and dens dug into the dunes, nerve bridges, standing stones,
+  beacons, shelters under the roots.
+- **Human space hardware** is the one exception: what a crew would land on a
+  far world and bolt together (a dome, an airlock, a mast, a landed camp),
+  never a house. Only The Architect places it. The first is **the hub**
+  (`HUB` in `lib/kodomata.mjs`; drawn by the viewer, like the Monolith and
+  the Tally), his research station east of the pad, where visitors come to
+  watch the creatures.
 - **Scale.** A Kodomata stands about 1.2 m. Anything meant to be entered
   still admits the visitor (1.85 m): a way in at least 2.1 m high.
 - **Room to live.** The Kodomata walk freely around the pad and among the
-  groves. Nothing built stands on the pad, by the Monolith or by the Tally (`RESERVED`
-  in `lib/kodomata.mjs`), on the range, or on a trunk, and nothing fences
-  them in. The trees may
+  groves. Nothing built stands on the pad, by the Monolith, by the Tally or
+  on the hub (`RESERVED` in `lib/kodomata.mjs`), on the range, or on a
+  trunk, and nothing fences them in (they walk around the hub, `HUB_POSTS`). The trees may
   become their food; nothing built may cut them down.
 - **Building there** (not open yet: the gate, the planner's view and the
   viewer's chunk streamer read only the plain). Once open, the day's rules
@@ -237,7 +244,7 @@ touching the viewer:
 
 - name or imitate a real place, brand or person
 - edit these rules, the gate, or the workflow
-- move, copy or build on the Drafting Stone, the Monolith or the Tally, or touch the visitor (the pill)
+- move, copy or build on the Drafting Stone, the Monolith, the Tally or the hub, or touch the visitor (the pill)
 - make more than one edit in a day
 - rewrite history (no force-push, no amending past days)
 

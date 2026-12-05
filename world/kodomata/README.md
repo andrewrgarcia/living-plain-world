@@ -48,6 +48,13 @@ viewer's `/kodomata` page.
   shows them, and the Tally by the pad counts them all. Each visit finds a
   new swarm; nothing about them is stored.
 
+- **The hub** — The Architect's research station, the one human thing
+  here (drawn by the viewer, not a script here; its place is `HUB`). A glass dome 20 m across on a white drum, its panes held in a
+  grid of ribs, banked with packed regolith; a ribbed airlock with a ramp
+  down to the sand, a mast with a beacon, lamp stakes along the path to the
+  pad. It stands 45 m east of the pad, its door toward it; the visitor can
+  walk in, and the Kodomata walk around it.
+
 Where each of these stands is in `lib/kodomata.mjs` (the range's bearing and
 distance from the pad, the seeds the groves and the trees are scattered
 from). Like everything in the world's nature, it is frozen: a change is The
