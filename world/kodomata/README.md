@@ -45,15 +45,19 @@ viewer's `/kodomata` page.
   calls, and the hungry who hear it learn the place. Each has a voice of
   its own, from its genes. The newborn are small and grow up in a few
   minutes, keeping near a parent. Each has two names and a hash; a card
-  shows them, and the Tally by the pad counts them all. Each visit finds a
+  shows them, and the census in the hub's lab counts them all. Each visit finds a
   new swarm; nothing about them is stored.
 
 - **The hub** — The Architect's research station, the one human thing
-  here (drawn by the viewer, not a script here; its place is `HUB`). A glass dome 20 m across on a white drum, its panes held in a
-  grid of ribs, banked with packed regolith; a ribbed airlock with a ramp
-  down to the sand, a mast with a beacon, lamp stakes along the path to the
-  pad. It stands 45 m east of the pad, its door toward it; the visitor can
-  walk in, and the Kodomata walk around it.
+  here (drawn by the viewer, not a script here; its place and its plan are
+  `HUB` and `HUB_PLAN`). Three domes grown into one building, joined by
+  short necks and banked with packed regolith: a glass lab, a glass
+  greenhouse growing saplings of the forest, and opaque quarters with
+  portholes; an airlock with a ramp toward the pad, a mast, solar racks.
+  The lab holds the census and a holographic table that opens large, the
+  creatures moving on it live. It stands about 105 m from the pad on the
+  way to the range's arch, inside the Kodomata's home but away from the
+  groves; the visitor can walk in, and so can the Kodomata.
 
 Where each of these stands is in `lib/kodomata.mjs` (the range's bearing and
 distance from the pad, the seeds the groves and the trees are scattered
