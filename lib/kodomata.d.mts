@@ -18,11 +18,16 @@ export const HUB_FACING: number
 export function hubToWorld(lx: number, lz: number): [number, number]
 export function hubToLocal(x: number, z: number): [number, number]
 export type HubDome = { name: string; at: [number, number]; R: number; WALL: number; glass: boolean }
+/** how much bigger than Berry's things The Architect's are (the whole hub is built to him) */
+export const HUB_SCALE: number
+/** the most one step up to the lab's platform rises (meters) */
+export const HUB_STEP_RISE: number
 export const HUB_PLAN: {
   domes: HubDome[]
   necks: { a: number; b: number }[]
-  VR: number; VT: number; ZI: number; ZO: number; RAMP: number; DROP: number; BERM: number
-  PR: number; STEPS: number
+  VR: number; VT: number; ZI: number; ZO: number; RAMP: number; RW: number; DROP: number; BERM: number
+  PR: number; PH: number; STEP_N: number; STEP_RUN: number; STEPS: number
+  SUIT: { at: number; far: number; r: number }
   BENCHES: { at: number[]; far: number; long: number }
   TANKS: { at: number[]; far: number; r: number }
 }

@@ -168,14 +168,17 @@ Draft, 2026-11-22. The Architect's defaults; open to change by Andrew.
   far world and bolt together (a dome, an airlock, a mast, a landed camp),
   never a house. Only The Architect places it. The first is **the hub**
   (`HUB` and its plan `HUB_PLAN` in `lib/kodomata.mjs`; drawn by the
-  viewer, like the Monolith), his research station between
+  viewer), his research station between
   the pad and the range's arch, three domes in one building, where visitors
   come to watch the creatures. The Kodomata may walk its floors.
+  The Architect's own mark (the logo of his site) appears on his gear in
+  the hub, over the airlock and on his suit; it is his signature, not a
+  brand, and nothing else in either world carries it.
 - **Scale.** A Kodomata stands about 1.2 m. Anything meant to be entered
   still admits the visitor (1.85 m): a way in at least 2.1 m high.
 - **Room to live.** The Kodomata walk freely around the pad and among the
-  groves. Nothing built stands on the pad, by the Monolith or on the
-  hub (`RESERVED` in `lib/kodomata.mjs`), on the range, or on a
+  groves. Nothing built stands on the pad, on the hub or on the spot kept
+  clear beside the pad (`RESERVED` in `lib/kodomata.mjs`), on the range, or on a
   trunk, and nothing fences them in (they walk around the hub, `HUB_POSTS`). The trees may
   become their food; nothing built may cut them down.
 - **Building there** (not open yet: the gate, the planner's view and the
@@ -218,10 +221,8 @@ morning.
 
 In the world, the chronicle is read at **the Drafting Stone**: a block of
 marble with a square, a compass, papers and a pen on it, standing where day
-0 began. In the Kodomata world it is read at **the Monolith**: three
-horns of dark stone near the pad, grown from one knot of roots, wound
-around each other and reaching for the sky, with an orb of magenta light
-and its two rings cradled where they part. The census of the Kodomata is
+0 began. In the Kodomata world it is read on a computer in the hub's lab, at
+the bench left of its door. The census of the Kodomata is
 read in the hub's lab, at a bench by its door, and the lab's holographic
 table shows them live. These belong to the viewer, not the world: the
 planner cannot move, copy or build on them.
@@ -245,7 +246,7 @@ touching the viewer:
 
 - name or imitate a real place, brand or person
 - edit these rules, the gate, or the workflow
-- move, copy or build on the Drafting Stone, the Monolith or the hub, or touch the visitor (the pill)
+- move, copy or build on the Drafting Stone or the hub, or touch the visitor (the pill)
 - make more than one edit in a day
 - rewrite history (no force-push, no amending past days)
 
