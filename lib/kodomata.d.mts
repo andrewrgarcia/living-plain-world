@@ -34,6 +34,12 @@ export const HUB_PLAN: {
 export const HUB_FURNITURE: { dome: number; what: string; at: number; far: number; long: number; r: number }[]
 export const HUB_OUTSIDE: [number, number, number][]
 export const HUB_NECKS: { a: number; b: number; angle: number; dist: number; from: number; to: number; mid: number }[]
+/** the hub's airlocks: the lab's toward the pad, the greenhouse's back door */
+export const HUB_LOCKS: { dome: number; angle: number; room: string; ZI: number; ZO: number; RAMP: number }[]
+/** how far an airlock's ramp drops to the sand at its foot */
+export function hubLockDrop(L: { dome: number; angle: number; ZO: number; RAMP: number }): number
+/** where the greenhouse's peach tree hangs its fruit from (world meters) */
+export function hubPeachSite(): { x: number; y: number; z: number; peach: true }
 export function hubGaps(i: number): number[]
 export function hubFloorY(): number
 export const HUB_INSIDE: [number, number, number][]

@@ -55,7 +55,7 @@ viewer's `/kodomata` page.
   greenhouse growing saplings of the forest, and opaque quarters with
   portholes; an airlock with a ramp toward the pad, a mast, solar racks.
   The lab holds the census and a holographic table that opens large, the
-  creatures moving on it live. It stands about 105 m from the pad on the
+  creatures moving on it live. It stands about 100 m from the pad on the
   way to the range's arch, inside the Kodomata's home but away from the
   groves; the visitor can walk in, and so can the Kodomata.
 
