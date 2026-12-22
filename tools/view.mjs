@@ -80,6 +80,41 @@ function nextDay() {
   return hi + 1
 }
 
+/** the kinds of day (RULES.md "The kinds of day") and their limits */
+const KINDS = ["inside", "motion", "better", "new"]
+const NEW_IN_SEVEN = 2
+const FULL = 12
+
+/** the kinds of the last n numbered days, newest first: { day, kind }. A day
+ *  says its kind in a "Kind:" line; days before that rule are read from their
+ *  "Edit:" line. A skipped day has kind null. */
+function kinds(n) {
+  let raw = ""
+  try { raw = execFileSync("git", ["-C", ROOT, "log", "-n200", "--format=%s%x1f%b%x1e"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) } catch {}
+  const out = []
+  for (const c of raw.split("\x1e")) {
+    const [subject, body = ""] = c.trim().split("\x1f")
+    const m = subject.match(/^Day ([1-9]\d*):\s*(.*)/)
+    if (!m) continue
+    const said = body.match(/^Kind:\s*(\w+)/m)?.[1]
+    const edit = body.match(/^Edit:\s*(\w+)/m)?.[1]
+    const kind = /^skipped/.test(m[2]) ? null : said ?? ({ behavior: "motion", change: "better" }[edit] ?? "new")
+    out.push({ day: +m[1], kind })
+    if (out.length >= n) break
+  }
+  return out
+}
+
+/** what is open on an ordinary day, and why the rest is not */
+function openKinds() {
+  const past = kinds(6), shut = {}
+  const last = past.find((d) => d.kind)?.kind
+  if (KINDS.includes(last)) shut[last] = "the last built day was one"
+  const fresh = past.filter((d) => d.kind === "new").length
+  if (fresh >= NEW_IN_SEVEN) shut.new = `${fresh} of the last ${past.length} days were new things`
+  return { past, open: KINDS.filter((k) => !shut[k]), shut }
+}
+
 function fmt(b) { return `x ${b.x0.toFixed(1)}..${b.x1.toFixed(1)}, z ${b.z0.toFixed(1)}..${b.z1.toFixed(1)}, ${(b.y1).toFixed(1)} m tall` }
 
 // ── spots ──────────────────────────────────────────────────────────────
@@ -135,14 +170,24 @@ function view() {
   L.push(`- today is day ${day} (one past the last "Day N:" in the history)${day > 0 && day % 7 === 0 ? " — **a seventh day**: one structural move is allowed (RULES.md)" : ""}`)
   if (builtToday) L.push(`- **the Actions already built today** (calendar day in Lima): in live mode, do nothing and end the run; inceptions may run again`)
   L.push(`- terrain v${index.terrain}, chunks of ${index.chunk} m; built chunks: ${[...built].join(", ")}`)
-  L.push(`- an ordinary day builds in one of: ${reachable().join(", ")}`)
+  const seventh = day > 0 && day % 7 === 0
+  const k = openKinds()
+  if (seventh) L.push(`- kinds of day open today: all (${KINDS.join(", ")}), or the structural move`)
+  else L.push(`- **kinds of day open today: ${k.open.join(", ")}**${Object.entries(k.shut).map(([n, why]) => ` · not ${n}: ${why}`).join("")}`)
+  L.push(`- the last days' kinds, newest first: ${k.past.map((d) => `${d.day} ${d.kind ?? "skipped"}`).join(", ") || "none"}`)
+  L.push("- pick one open kind (RULES.md \"The kinds of day\"), and record it in the commit, after the Intent line: `Kind: <kind>`")
+  const stands = new Map([...built].map((c) => [c, standing(c)]))
+  const count = (c) => (stands.get(c) ?? []).filter((t) => t.kind !== "Tunnel").length
+  const full = [...built].filter((c) => count(c) >= FULL)
+  L.push(`- an ordinary day works in one of: ${reachable().join(", ")}`)
+  if (full.length) L.push(`- full (${FULL} things or more; furnish, improve or set in motion there, but add nothing new): ${full.map((c) => `${c} (${count(c)})`).join(", ")}`)
   L.push(`- kept clear (world x, z): ${P.RESERVED.map((r) => `${r.name} ${r.x0}..${r.x1}, ${r.z0}..${r.z1}`).join("; ")}`)
   L.push("")
   L.push(`## What stands (chunk-local footprints)`)
   for (const k of [...built].sort()) {
     const [cx, cz] = parse(k), [ox, oz] = T.chunkCenter(cx, cz)
     L.push("", `### ${k} (center at world ${ox}, ${oz}; the river's centerline crosses at local x ≈ ${(T.riverX(oz) - ox).toFixed(0)})`)
-    for (const t of standing(k)) L.push(`- ${t.name}: a ${t.kind} · ${fmt(t.b)}`)
+    for (const t of stands.get(k)) L.push(`- ${t.name}: a ${t.kind} · ${fmt(t.b)}`)
   }
   L.push("", `## The library (world/lib/: import, don't copy)`)
   const lib = join(ROOT, "world/lib")

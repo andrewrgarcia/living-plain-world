@@ -3,7 +3,7 @@
 Working title: **the living plain**. A world written in Moxi that a scheduled
 job edits once a day. Nobody hand-edits the world; people edit these rules.
 
-Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kodomata world 2026-11-22, human space hardware there 2026-12-05). Every rule here is open to change by Andrew.
+Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kodomata world 2026-11-22, human space hardware there 2026-12-05, the kinds of day 2026-12-22). Every rule here is open to change by Andrew.
 
 ## The world
 
@@ -53,6 +53,12 @@ Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kod
   has something built, or in its neighbor. Opening a chunk that touches no
   built chunk is a seventh-day move. The settlement grows outward; it does
   not scatter.
+- **A full chunk takes no new things.** A chunk with 12 or more built things
+  is full (what is dug under the ground does not count). It can still be
+  furnished, improved and set in motion, but a new thing goes to a neighbor
+  that is not full, opening that chunk if it has to. The first thing in a
+  fresh chunk is a reason to go there (a home, a mill, a bridge, a
+  landing), never a yard's small gear.
 - **Under the ground.** A thing dug from a well's doorway (a tunnel,
   `world/lib/tunnel.md`) hangs from the well, not from the Plot, and goes
   where nothing on the surface is in its way. Its far end must meet
@@ -64,16 +70,49 @@ Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kod
   chunk's neighbors, never the whole world: its view stays the same size on
   day 900 as on day 1.
 
+## The kinds of day
+
+The plain has plenty of things. What it lacks is life in them. So every
+ordinary day is one of these kinds, and the planner picks the kind first:
+
+- **inside** — furnish a building that is there: a table and benches, a bed,
+  a stove, shelves, hay and a stall in the byre, tools on the shed's wall.
+  One day furnishes one building, or adds to one already begun. The
+  furniture is part of the building's own thing, stands on its floor, leaves
+  1.2 m clear inside the door and a way through for the visitor.
+- **motion** — give one thing that is there a way to act that a real one
+  has: hang its door, let its lid or shutter swing, light its lamp at night,
+  put it on wheels or runners so the visitor can pull it. Only the ways
+  listed in "What the visitor can do with things"; the engine writes no code.
+- **better** — take one thing that is there and make it right: a shape that
+  does not read as what it is, a missing part, a wrong size, bare paint, a
+  thing in the wrong place, something that should come down. The intent says
+  what was wrong with it.
+- **new** — add one thing. Not a second of what already stands in the chunk,
+  and not another small prop beside a house: a place to go, or something
+  that does something.
+- **animal** — not open yet. The viewer cannot move a creature, and one that
+  never moves is a statue. It opens when The Architect adds the behaviors
+  (graze within a fence, shelter at night, follow, flee).
+
+Two limits keep the kinds in balance, counted from the `Kind:` line of past
+days (`tools/view.mjs` counts and says what is open today):
+
+- at most **two new days in any seven**;
+- never the same kind two days running.
+
+A skipped day counts as no kind. The seventh day is free of both limits.
+
 ## One day
 
 1. **Planner** reads the index, the `moxi report` of the chunk it means to
-   edit and of its neighbors, and the last 30 lines of the chronicle. It writes one sentence of intent: what the place
-   needs next, and why. Example: "The east bank has no way across the river."
-2. **Builder** makes one edit that serves that sentence. One edit means one of:
-   - add one thing (a house, a well, a bridge, a tree line)
-   - change one thing that is there
-   - add one behavior to one thing that is there
-   - on the seventh day only: a structural move (see below)
+   edit and of its neighbors, and the last 30 lines of the chronicle. It picks one of the kinds of day
+   open today and writes one sentence of intent: what the place needs next,
+   and why. Example: "The farmhouse is an empty shell: a table, a bench and a
+   stove, so someone could live in it."
+2. **Builder** makes one edit that serves that sentence. One edit means one building furnished,
+   one thing set in motion, one thing made better, or one thing added; on the
+   seventh day only, a structural move instead (see below).
 3. **Gate.** The edited chunk must compile, every built thing in it must be
    one whole piece in `moxi report` (the `Plot` itself is a separate piece),
    it must stand on the ground as the rules above say, and the viewer must
@@ -83,6 +122,9 @@ Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kod
    the day is skipped and the chronicle says so. A skipped day is kept.
 4. **Chronicle.** The commit message is one line of the world's history, in
    plain words: "Day 41: a footbridge across the east bank, for the mill."
+   Under it, after the `Intent:` line, a line `Kind: <inside | motion |
+   better | new>` records the kind of day (a structural move is `better`, or
+   `new` if it opens a new area); the next planner counts these.
 
 ## Paint
 
@@ -107,8 +149,8 @@ moves with its part (a mark on a door swings with the door).
   not), nothing that names or imitates a real place, brand or person.
 - Colors are the world's palette, as for shapes: chalk, falu red, ochre, soot,
   moss. No neon.
-- Painting a thing that is there (adding or changing its marks) is **change
-  one thing**: one day's edit.
+- Painting a thing that is there (adding or changing its marks) is a
+  **better** day.
 
 ## Motion is earned
 

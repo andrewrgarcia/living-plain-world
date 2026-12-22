@@ -6,6 +6,19 @@ stands on a stone plinth that reaches down 1.6 m, so on a slope the
 downhill side never floats. Placed by its `floor` anchor (the floor's
 underside), which the viewer sets on the highest ground under it.
 
+Its `room` anchor is the middle of the floor indoors, facing up. To
+furnish a cabin, wrap it in a thing of its own and stand the furniture there
+(`shift` moves it across the floor from the middle; keep it within the walls
+and 1.2 m clear of the door):
+
+    thing HomeInside {
+        part House { thing = Cabin }
+        part Table { shape = box(width=1.4, height=0.75, depth=0.8), material = Plank }
+        relation { Table.bottom on House.room shift=(-1.6, -1.2) }
+        anchor floor = House.floor
+        resolve grain = 0.05
+    }
+
 It earns two behaviors:
 - the door hangs on its hinge (`joint Door`): walk into it and it swings,
   either way, within its range; left alone it creaks shut. `Open`/`Close`
@@ -68,6 +81,8 @@ thing Cabin(w=6.5, h=3.4, d=5.4, wall=0.22, dw=1.1, dh=2.3) {
     }
 
     anchor floor = Body.bottom
+    # the middle of the floor inside, where furniture stands
+    anchor room = Body.point(x=0, y=-h / 2 + 0.15, z=0, nx=0, ny=1, nz=0)
 
     joint Door { twist=-110..110 }
     pose Opened { Door twist=-95 }
