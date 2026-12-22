@@ -4,6 +4,7 @@
 #   makers faults   bad edits the gate must reject (and one good edit it must accept)
 #   makers view     what the engine reads before it builds
 #   makers spots    fair spots for a footprint: makers spots 0_0 6x7
+#   makers look     pictures of a built thing: makers look 1_0 Barn (prints the image's path)
 
 [config]
 skip_core_tasks = true
@@ -26,3 +27,7 @@ args = ["tools/view.mjs"]
 [tasks.spots]
 command = "node"
 args = ["tools/view.mjs", "spots", "${@}"]
+
+[tasks.look]
+command = "node"
+args = ["tools/look.mjs", "${@}"]

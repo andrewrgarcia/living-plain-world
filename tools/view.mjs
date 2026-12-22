@@ -105,6 +105,23 @@ function kinds(n) {
   return out
 }
 
+/** what past days saw wrong with their own work ("Look:" lines, RULES.md
+ *  "Look") that no later day says it fixed: { day, what, saw } */
+function leftWrong(n = 40) {
+  let raw = ""
+  try { raw = execFileSync("git", ["-C", ROOT, "log", "-n200", "--format=%s%x1f%b%x1e"], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }) } catch {}
+  const fixed = new Set(), out = []
+  for (const c of raw.split("\x1e")) {
+    const [subject, body = ""] = c.trim().split("\x1f")
+    for (const m of body.matchAll(/^Fixes:\s*Day\s+(\d+)/gm)) fixed.add(+m[1])
+    const day = +(subject.match(/^Day ([1-9]\d*):/)?.[1] ?? 0), saw = body.match(/^Look:\s*(.+)/m)?.[1].trim()
+    if (!day || !saw || /^(fine|not seen)\b/i.test(saw) || fixed.has(day)) continue
+    out.push({ day, saw, what: body.match(/^Edit:\s*[^·\n]*·\s*(.+)/m)?.[1].trim() ?? "" })
+    if (out.length >= n) break
+  }
+  return out
+}
+
 /** what is open on an ordinary day, and why the rest is not */
 function openKinds() {
   const past = kinds(6), shut = {}
@@ -176,6 +193,7 @@ function view() {
   else L.push(`- **kinds of day open today: ${k.open.join(", ")}**${Object.entries(k.shut).map(([n, why]) => ` · not ${n}: ${why}`).join("")}`)
   L.push(`- the last days' kinds, newest first: ${k.past.map((d) => `${d.day} ${d.kind ?? "skipped"}`).join(", ") || "none"}`)
   L.push("- pick one open kind (RULES.md \"The kinds of day\"), and record it in the commit, after the Intent line: `Kind: <kind>`")
+  L.push("- once the gate passes, look at the thing before committing: `node tools/look.mjs <chunk> <Thing>` draws it, open the image; then add `Look: fine` or `Look: <what still looks wrong>` under the Kind line (RULES.md \"Look\")")
   const stands = new Map([...built].map((c) => [c, standing(c)]))
   const count = (c) => (stands.get(c) ?? []).filter((t) => t.kind !== "Tunnel").length
   const full = [...built].filter((c) => count(c) >= FULL)
@@ -188,6 +206,11 @@ function view() {
     const [cx, cz] = parse(k), [ox, oz] = T.chunkCenter(cx, cz)
     L.push("", `### ${k} (center at world ${ox}, ${oz}; the river's centerline crosses at local x ≈ ${(T.riverX(oz) - ox).toFixed(0)})`)
     for (const t of stands.get(k)) L.push(`- ${t.name}: a ${t.kind} · ${fmt(t.b)}`)
+  }
+  const wrong = leftWrong()
+  if (wrong.length) {
+    L.push("", "## Seen wrong and left (a better day can put one right: add `Fixes: Day <N>`)")
+    for (const x of wrong) L.push(`- Day ${x.day} · ${x.what} · ${x.saw}`)
   }
   L.push("", `## The library (world/lib/: import, don't copy)`)
   const lib = join(ROOT, "world/lib")

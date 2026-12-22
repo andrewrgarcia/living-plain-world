@@ -86,7 +86,9 @@ ordinary day is one of these kinds, and the planner picks the kind first:
   listed in "What the visitor can do with things"; the engine writes no code.
 - **better** — take one thing that is there and make it right: a shape that
   does not read as what it is, a missing part, a wrong size, bare paint, a
-  thing in the wrong place, something that should come down. The intent says
+  thing in the wrong place, something that should come down. Start from what
+  earlier days saw and left (`tools/view.mjs` lists it); otherwise look at
+  two or three things with `tools/look.mjs` before choosing. The intent says
   what was wrong with it.
 - **new** — add one thing. Not a second of what already stands in the chunk,
   and not another small prop beside a house: a place to go, or something
@@ -120,11 +122,25 @@ A skipped day counts as no kind. The seventh day is free of both limits.
    engine and The Architect; `tools/faults.mjs` (`makers faults`) proves they
    still say no to each kind of bad edit. If it fails: one retry with the error. If it fails again,
    the day is skipped and the chronicle says so. A skipped day is kept.
-4. **Chronicle.** The commit message is one line of the world's history, in
+4. **Look.** Once the gate passes, the builder looks at what it made:
+   `node tools/look.mjs <chunk> <Thing>` draws a sheet of pictures (its front,
+   behind, from above, cut open, inside, from a visitor's eyes) and prints the
+   file's path; open that image and judge it as a visitor would. Does it read
+   as what it is, without being told? Is anything floating, sunk, hidden, the
+   wrong size beside the visitor, in the way of a door? Up to **two
+   touch-ups** to the same thing, each followed by the gate and another look.
+   Then commit it, and say honestly what still looks wrong in the `Look:`
+   line: tomorrow's planner reads it. If it still cannot be told what it is,
+   or it blocks a door, throw it away and skip the day.
+5. **Chronicle.** The commit message is one line of the world's history, in
    plain words: "Day 41: a footbridge across the east bank, for the mill."
    Under it, after the `Intent:` line, a line `Kind: <inside | motion |
    better | new>` records the kind of day (a structural move is `better`, or
-   `new` if it opens a new area); the next planner counts these.
+   `new` if it opens a new area); the next planner counts these. Then
+   `Look: fine`, or `Look: <what still looks wrong, in a few words>`, or
+   `Look: not seen` if the picture could not be drawn or opened (that alone
+   never skips a day). A day that puts right what an earlier day's `Look:`
+   line complained of adds `Fixes: Day <N>`.
 
 ## Paint
 
