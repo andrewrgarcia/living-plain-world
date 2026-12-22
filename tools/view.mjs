@@ -19,7 +19,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
-import { bounds, meets, readReport, requireMoxi, things } from "./things.mjs"
+import { animalOf, bounds, meets, readReport, requireMoxi, things } from "./things.mjs"
 
 const args = process.argv.slice(2)
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null }
@@ -81,8 +81,9 @@ function nextDay() {
 }
 
 /** the kinds of day (RULES.md "The kinds of day") and their limits */
-const KINDS = ["inside", "motion", "better", "new"]
-const NEW_IN_SEVEN = 2
+const KINDS = ["inside", "motion", "better", "animal", "new"]
+/** at most this many days in seven */
+const IN_SEVEN = { new: 2, animal: 1 }
 const FULL = 12
 
 /** the kinds of the last n numbered days, newest first: { day, kind }. A day
@@ -127,8 +128,10 @@ function openKinds() {
   const past = kinds(6), shut = {}
   const last = past.find((d) => d.kind)?.kind
   if (KINDS.includes(last)) shut[last] = "the last built day was one"
-  const fresh = past.filter((d) => d.kind === "new").length
-  if (fresh >= NEW_IN_SEVEN) shut.new = `${fresh} of the last ${past.length} days were new things`
+  for (const [kind, most] of Object.entries(IN_SEVEN)) {
+    const n = past.filter((d) => d.kind === kind).length
+    if (n >= most) shut[kind] = `${n} of the last ${past.length} days ${n === 1 ? "was" : "were"} ${kind === "new" ? "new things" : "an animal's"}`
+  }
   return { past, open: KINDS.filter((k) => !shut[k]), shut }
 }
 
@@ -195,7 +198,7 @@ function view() {
   L.push("- pick one open kind (RULES.md \"The kinds of day\"), and record it in the commit, after the Intent line: `Kind: <kind>`")
   L.push("- once the gate passes, look at the thing before committing: `node tools/look.mjs <chunk> <Thing>` draws it, open the image; then add `Look: fine` or `Look: <what still looks wrong>` under the Kind line (RULES.md \"Look\")")
   const stands = new Map([...built].map((c) => [c, standing(c)]))
-  const count = (c) => (stands.get(c) ?? []).filter((t) => t.kind !== "Tunnel").length
+  const count = (c) => (stands.get(c) ?? []).filter((t) => t.kind !== "Tunnel" && !animalOf(t.name)).length
   const full = [...built].filter((c) => count(c) >= FULL)
   L.push(`- an ordinary day works in one of: ${reachable().join(", ")}`)
   if (full.length) L.push(`- full (${FULL} things or more; furnish, improve or set in motion there, but add nothing new): ${full.map((c) => `${c} (${count(c)})`).join(", ")}`)
@@ -205,7 +208,7 @@ function view() {
   for (const k of [...built].sort()) {
     const [cx, cz] = parse(k), [ox, oz] = T.chunkCenter(cx, cz)
     L.push("", `### ${k} (center at world ${ox}, ${oz}; the river's centerline crosses at local x ≈ ${(T.riverX(oz) - ox).toFixed(0)})`)
-    for (const t of stands.get(k)) L.push(`- ${t.name}: a ${t.kind} · ${fmt(t.b)}`)
+    for (const t of stands.get(k)) L.push(`- ${t.name}: a ${t.kind}${animalOf(t.name) ? ", living: this is its home spot" : ""} · ${fmt(t.b)}`)
   }
   const wrong = leftWrong()
   if (wrong.length) {

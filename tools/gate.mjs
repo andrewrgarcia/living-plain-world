@@ -32,6 +32,9 @@
 //             0.5 m grain, parts thinner than ~0.25 m mesh to nothing
 //   clear     no two things' footprints overlap; none covers a reserved spot
 //             (the spawn, the Drafting Stone: lib/places.mjs)
+//   animals   a thing named …Goat or …Hen is the library's own, and a chunk has
+//             at most 6; one may stand inside a fence (a thing named …Pen),
+//             0.6 m clear of its rails, and needs no plinth
 //   dug       a thing dug from a well's doorway (`Name.start on Well.adit`, a
 //             tunnel: lib/tunnel.md) is not placed on the Plot and is exempt
 //             from inside/ice/slope/plinth/clear (it is under them all); instead:
@@ -48,7 +51,7 @@ import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
-import { bounds, meets, readReport, requireMoxi, things } from "./things.mjs"
+import { bounds, meets, readReport, requireMoxi, things, animalOf, isPen } from "./things.mjs"
 
 const args = process.argv.slice(2)
 const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null }
@@ -66,7 +69,7 @@ const ENGINE_IDS = [ENGINE, "noreply@anthropic.com"]
 const isEngine = (email, subject) => /^Day [1-9]\d*:/.test(subject ?? "") || ENGINE_IDS.includes((email ?? "").toLowerCase())
 
 /** the rules' numbers (RULES.md "The ground and the chunks") */
-export const LIMITS = { edge: 1, slope: 1.5, plinthSlack: 0.1 }
+export const LIMITS = { edge: 1, slope: 1.5, plinthSlack: 0.1, animals: 6, rail: 0.6 }
 
 requireMoxi(MOXI)
 const T = await import(pathToFileURL(join(ROOT, "lib/terrain.mjs")).href)
@@ -141,7 +144,16 @@ function checkChunk(key) {
     if (b.x0 < -half || b.x1 > half || b.z0 < -half || b.z1 > half)
       outside.push(`${name} spans x ${b.x0.toFixed(1)}..${b.x1.toFixed(1)}, z ${b.z0.toFixed(1)}..${b.z1.toFixed(1)} (limit ±${half})`)
     const world = { x0: b.x0 + ox, x1: b.x1 + ox, z0: b.z0 + oz, z1: b.z1 + oz }
-    for (const o of prints) if (meets(o.world, world)) crowded.push(`${name} overlaps ${o.name}`)
+    const animal = animalOf(name)
+    for (const o of prints) if (meets(o.world, world)) {
+      // an animal may stand inside a fence, clear of its rails
+      const [a, f] = animal ? [world, o] : [o.world, { name, world }]
+      if ((animal || animalOf(o.name)) && isPen(f.name)) {
+        const p = f.world, r = LIMITS.rail
+        if (a.x0 > p.x0 + r && a.x1 < p.x1 - r && a.z0 > p.z0 + r && a.z1 < p.z1 - r) continue
+      }
+      crowded.push(`${name} overlaps ${o.name}`)
+    }
     for (const r of P.RESERVED) if (meets(r, world)) crowded.push(`${name} covers ${r.name}`)
     prints.push({ name, world })
     const pts = sampleFootprint(world)
@@ -152,13 +164,17 @@ function checkChunk(key) {
     if (fall > LIMITS.slope) steep.push(`${name}: ground falls ${fall.toFixed(2)} m under it`)
     // the floor is at y = 0 (placed by its floor on the Plot); it reaches down to b.y0
     const depth = -b.y0
-    if (depth + LIMITS.plinthSlack + 1e-6 < fall) shallow.push(`${name} reaches ${depth.toFixed(2)} m below its floor, ground falls ${fall.toFixed(2)} m`)
+    if (!animal && depth + LIMITS.plinthSlack + 1e-6 < fall) shallow.push(`${name} reaches ${depth.toFixed(2)} m below its floor, ground falls ${fall.toFixed(2)} m`)
   }
   record(key, "inside", outside.length === 0, outside.join("; "))
   record(key, "ice", onIce.length === 0, onIce.length ? `on the ice: ${onIce.join(", ")}` : "")
   record(key, "slope", steep.length === 0, steep.join("; "))
   record(key, "plinth", shallow.length === 0, shallow.join("; "))
   record(key, "clear", crowded.length === 0, crowded.join("; "))
+  const herd = [...built.keys()].filter(animalOf), odd = []
+  for (const name of herd) if (!new RegExp(`\\bpart\\s+${name}\\s*\\{\\s*thing\\s*=\\s*${animalOf(name)}\\b`).test(text)) odd.push(`${name} is named as an animal but is not the library's ${animalOf(name)}`)
+  if (herd.length > LIMITS.animals) odd.push(`${herd.length} animals, at most ${LIMITS.animals} in a chunk`)
+  record(key, "animals", odd.length === 0, odd.join("; "))
   if (dug.size) checkDug(key, built, dug)
 }
 

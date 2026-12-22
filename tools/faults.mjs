@@ -201,6 +201,15 @@ const CASES = [
     name: "a tunnel runs too near the surface", expect: "dug",
     edit: (dir) => writeChunk(dir, must(readChunk(dir), "Well(adit=74.29)").replace("Well(adit=74.29)", "Well(adit=74.29, depth=3)")),
   },
+  // animals (lib/goat.md): the goat in the farm's pen (1_0)
+  {
+    name: "an animal stands in the fence's rails", expect: "clear",
+    edit: (dir) => writeChunk(dir, must(readChunk(dir, "1_0"), "PenGoat.floor on Plot.point(x=-25, y=0, z=10,").replace("PenGoat.floor on Plot.point(x=-25, y=0, z=10,", "PenGoat.floor on Plot.point(x=-29.8, y=0, z=10,"), "1_0"),
+  },
+  {
+    name: "an animal is not the library's", expect: "animals",
+    edit: (dir) => writeChunk(dir, must(readChunk(dir, "1_0"), "part RedHen { thing = Hen }").replace("part RedHen { thing = Hen }", "part RedHen { thing = Goat }"), "1_0"),
+  },
   { name: "a thing crosses the chunk's edge", expect: "inside", edit: (dir) => writeChunk(dir, moveHome(readChunk(dir), 30, homeAt[1])) },
   {
     name: "a thing stands on the ice", expect: "ice",

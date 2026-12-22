@@ -54,7 +54,7 @@ Status: draft, 2026-10-29 (character added 2026-11-01, paint 2026-11-15, the Kod
   built chunk is a seventh-day move. The settlement grows outward; it does
   not scatter.
 - **A full chunk takes no new things.** A chunk with 12 or more built things
-  is full (what is dug under the ground does not count). It can still be
+  is full (what is dug under the ground and the animals do not count). It can still be
   furnished, improved and set in motion, but a new thing goes to a neighbor
   that is not full, opening that chunk if it has to. The first thing in a
   fresh chunk is a reason to go there (a home, a mill, a bridge, a
@@ -93,14 +93,14 @@ ordinary day is one of these kinds, and the planner picks the kind first:
 - **new** — add one thing. Not a second of what already stands in the chunk,
   and not another small prop beside a house: a place to go, or something
   that does something.
-- **animal** — not open yet. The viewer cannot move a creature, and one that
-  never moves is a statue. It opens when The Architect adds the behaviors
-  (graze within a fence, shelter at night, follow, flee).
+- **animal** — bring one animal, or change the life of one that is there
+  (its home, its size, the fence it lives in, a trough or a shed that is
+  its). See "Animals".
 
 Two limits keep the kinds in balance, counted from the `Kind:` line of past
 days (`tools/view.mjs` counts and says what is open today):
 
-- at most **two new days in any seven**;
+- at most **two new days** and **one animal day in any seven**;
 - never the same kind two days running.
 
 A skipped day counts as no kind. The seventh day is free of both limits.
@@ -135,7 +135,7 @@ A skipped day counts as no kind. The seventh day is free of both limits.
 5. **Chronicle.** The commit message is one line of the world's history, in
    plain words: "Day 41: a footbridge across the east bank, for the mill."
    Under it, after the `Intent:` line, a line `Kind: <inside | motion |
-   better | new>` records the kind of day (a structural move is `better`, or
+   better | animal | new>` records the kind of day (a structural move is `better`, or
    `new` if it opens a new area); the next planner counts these. Then
    `Look: fine`, or `Look: <what still looks wrong, in a few words>`, or
    `Look: not seen` if the picture could not be drawn or opened (that alone
@@ -180,6 +180,25 @@ moves with its part (a mark on a door swings with the door).
   would have that link. A link that only exists to be clever is rejected.
 - **No Rube Goldberg machines.** If explaining why something moves needs more
   than one sentence, it doesn't move.
+
+## Animals
+
+An animal is a thing whose instance is named `…Goat` or `…Hen`, made by the
+library's `Goat` or `Hen`. The script says only where its home is and how big
+it is; the viewer gives it its body and its day. It grazes or pecks, wanders,
+looks about; a goat gets curious about a visitor who stands still and walks
+along with one who goes slowly; both run from one who hurries; at dusk each
+walks home and sleeps till dawn.
+
+- **A home with a reason.** By the shed, in the pen, near the henhouse: somewhere
+  a farmer would keep it, on open ground, 0.6 m clear of what is built.
+- **Fences hold.** One placed inside a thing named `…Pen` stays inside. A fence
+  meant for animals takes such a name.
+- **A few.** At most 6 in a chunk. A flock is three or four, not twenty.
+- Give each a plain name of its own (`BrownGoat`, `OldHen`): its coat comes from
+  its name, so two names look different.
+- Other kinds of animal are The Architect's to add: each needs a body and a
+  nature in the viewer.
 
 ## The clock
 

@@ -55,5 +55,12 @@ export function bounds(parts) {
   }))
 }
 
+/** the animals: an instance whose name ends in one of these is one, made by
+ *  that library thing (world/lib/goat.md, hen.md); the viewer brings it to life */
+export const ANIMALS = ["Goat", "Hen"]
+export const animalOf = (name) => ANIMALS.find((a) => name.endsWith(a)) ?? null
+/** a thing whose name ends in Pen is a fence: an animal may stand inside it */
+export const isPen = (name) => name.endsWith("Pen")
+
 /** do two footprints (x0 x1 z0 z1) overlap */
 export const meets = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1
